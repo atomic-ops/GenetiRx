@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Sarabun:wght@100;200;300;400;500;600;700;800&display=swap");
+
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    --background: #eae9f3;
+    --foreground: #061a4b;
+    --neon-blue: 2 132 199;
+    --neon-cyan: 8 145 178;
+    --neon-purple: 126 34 206;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 0, 0, 0.1);
+
+    --tw-color-white: 0 0 0;
+    --tw-color-slate-950: 248 250 252;
+    --tw-color-slate-900: 255 255 255;
+    --tw-color-slate-800: 241 245 249;
+    --tw-color-slate-700: 226 232 240;
+    --tw-color-slate-600: 203 213 225;
+    --tw-color-slate-500: 148 163 184;
+    --tw-color-slate-400: 100 116 139;
+    --tw-color-slate-300: 71 85 105;
+    --tw-color-slate-200: 51 65 85;
+
+    --tw-purple-400: 126 34 206;
+    --tw-purple-500: 107 33 168;
+    --tw-blue-400: 29 78 216;
+    --tw-blue-500: 30 64 175;
+    --tw-cyan-400: 14 116 144;
+    --tw-cyan-500: 21 94 117;
+    --tw-red-400: 185 28 28;
+    --tw-red-500: 153 27 27;
+    --tw-yellow-400: 161 98 7;
+    --tw-yellow-500: 133 77 14;
+    --tw-green-400: 21 128 61;
+    --tw-green-500: 22 101 52;
+  }
+
+  .dark {
+    --background: #0f172a;
+    --foreground: #00053542;
+    --neon-blue: 0 179 255;
+    --neon-cyan: 34 211 238;
+    --neon-purple: 192 132 252;
+    --glass-bg: rgba(2, 6, 23, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.4);
+
+    --tw-color-white: 255 255 255;
+    --tw-color-slate-950: 15 23 42;
+    --tw-color-slate-900: 30 41 59;
+    --tw-color-slate-800: 51 65 85;
+    --tw-color-slate-700: 71 85 105;
+    --tw-color-slate-600: 71 85 105;
+    --tw-color-slate-500: 100 116 139;
+    --tw-color-slate-400: 148 163 184;
+    --tw-color-slate-300: 203 213 225;
+    --tw-color-slate-200: 226 232 240;
+
+    --tw-purple-400: 192 132 252;
+    --tw-purple-500: 168 85 247;
+    --tw-blue-400: 96 165 250;
+    --tw-blue-500: 59 130 246;
+    --tw-cyan-400: 34 211 238;
+    --tw-cyan-500: 6 182 212;
+    --tw-red-400: 248 113 113;
+    --tw-red-500: 239 68 68;
+    --tw-yellow-400: 250 204 21;
+    --tw-yellow-500: 234 179 8;
+    --tw-green-400: 74 222 128;
+    --tw-green-500: 34 197 94;
+  }
+
+  html {
+    font-size: 20px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    border: 2px solid var(--glass-border);
+    border-top: 2px solid rgba(255, 255, 255, 0.45);
+    border-left: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+      0 16px 32px -8px rgba(111, 108, 108, 0.6),
+      inset 0 1px 1px rgba(255, 255, 255, 0.1),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+  }
+
+  .glow-blue {
+    box-shadow:
+      0 0 15px rgba(14, 165, 233, 0.4),
+      inset 0 0 5px rgba(14, 165, 233, 0.1);
+  }
+
+  .glow-cyan {
+    box-shadow:
+      0 0 15px rgba(34, 211, 238, 0.4),
+      inset 0 0 5px rgba(34, 211, 238, 0.1);
+  }
+
+  .glow-purple {
+    box-shadow:
+      0 0 15px rgba(192, 132, 252, 0.4),
+      inset 0 0 5px rgba(74, 10, 139, 0.449);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+  }
+
+  .glow-yellow {
+    box-shadow: 0 0 15px rgba(234, 179, 8, 0.45);
+  }
+
+  .text-glow-cyan {
+    text-shadow:
+      0 0 15px rgba(34, 211, 238, 0.8),
+      0 0 5px rgba(34, 211, 238, 0.241);
+  }
+
+  .text-glow-purple {
+    text-shadow:
+      0 0 15px rgba(192, 132, 252, 0.8),
+      0 0 5px rgba(69, 7, 130, 0.5);
+  }
+
+  .text-glow-blue {
+    text-shadow:
+      0 0 15px rgba(56, 189, 248, 0.8),
+      0 0 5px rgba(12, 89, 122, 0.5);
+  }
+}
