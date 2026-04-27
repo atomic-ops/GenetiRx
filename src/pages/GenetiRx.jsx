@@ -15,10 +15,10 @@ import { saveRecord } from "../utils/historyManager";
 const GenetiRx = () => {
   const [formData, setFormData] = useState({
     ageOver65: false,
+    hypersensitivityHistory: false,
     ckdStage35: false,
     highDose: false,
     diureticUse: false,
-    hypersensitivityHistory: false,
   });
   const [result, setResult] = useState(null);
   const [isEvaluating, setIsEvaluating] = useState(false);

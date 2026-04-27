@@ -15,10 +15,10 @@ import { saveRecord } from "../utils/historyManager";
 
 const Analysis = () => {
   const [formData, setFormData] = useState({
-    allele1: "",
-    allele2: "",
     sex: "",
     age: "",
+    allele1: "",
+    allele2: "",
     serumCreatinine: "",
     egfr: "",
     concomitantMeds: [],
@@ -235,6 +235,52 @@ const Analysis = () => {
           </h2>
 
           <form onSubmit={handleAnalysis} className="space-y-6">
+            {/* Demographic Data */}
+              <div className="p-5 bg-slate-950/60 border border-neon-cyan/20 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-neon-cyan/40 hover:bg-slate-900/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.07)] group">
+                <div className="absolute top-0 left-0 w-1 h-full bg-neon-cyan/50 group-hover:bg-neon-cyan transition-colors duration-300"></div>
+
+                <h3 className="text-sm font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2 border-b border-slate-700/80 pb-3 mb-4">
+                  <span className="w-2 h-2 rounded-full bg-neon-cyan shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
+                  Demographic Data
+                </h3>
+
+                <div className="grid grid-cols-2 gap-4 pt-1">
+                  <div>
+                    <label className="block text-[10px] sm:text-xs font-mono uppercase text-cyan-400/80 mb-2 truncate transition-colors">
+                      Biological Sex
+                    </label>
+                    <select
+                      name="sex"
+                      value={formData.sex}
+                      onChange={handleInputChange}
+                      className="w-full bg-slate-900 border border-slate-600 rounded p-3 text-white focus:outline-none focus:border-neon-cyan transition-colors"
+                    >
+                      <option value="">Select...</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] sm:text-xs font-mono uppercase text-cyan-400/80 mb-2 truncate transition-colors">
+                      Age
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="number"
+                        name="age"
+                        value={formData.age}
+                        onChange={handleInputChange}
+                        className="w-full bg-slate-900 border border-slate-600 rounded p-3 text-white focus:outline-none focus:border-neon-cyan font-mono transition-colors pr-14"
+                        min="0"
+                      />
+                      <span className="absolute right-3 top-3.5 text-[10px] sm:text-xs text-gray-500 font-mono">
+                        years
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
             {/* Laboratory Data - Genotype */}
             <div className="p-5 bg-slate-950/60 border border-neon-cyan/20 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-neon-cyan/40 hover:bg-slate-900/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.07)] group">
               <div className="absolute top-0 left-0 w-1 h-full bg-neon-cyan/50 group-hover:bg-neon-cyan transition-colors duration-300"></div>
@@ -326,52 +372,6 @@ const Analysis = () => {
                 </div>
               </div>
             </div>
-
-            {/* Demographic Data */}
-              <div className="p-5 bg-slate-950/60 border border-neon-cyan/20 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-neon-cyan/40 hover:bg-slate-900/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.07)] group">
-                <div className="absolute top-0 left-0 w-1 h-full bg-neon-cyan/50 group-hover:bg-neon-cyan transition-colors duration-300"></div>
-
-                <h3 className="text-sm font-bold text-slate-200 uppercase tracking-widest flex items-center gap-2 border-b border-slate-700/80 pb-3 mb-4">
-                  <span className="w-2 h-2 rounded-full bg-neon-cyan shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
-                  Demographic Data
-                </h3>
-
-                <div className="grid grid-cols-2 gap-4 pt-1">
-                  <div>
-                    <label className="block text-[10px] sm:text-xs font-mono uppercase text-cyan-400/80 mb-2 truncate transition-colors">
-                      Biological Sex
-                    </label>
-                    <select
-                      name="sex"
-                      value={formData.sex}
-                      onChange={handleInputChange}
-                      className="w-full bg-slate-900 border border-slate-600 rounded p-3 text-white focus:outline-none focus:border-neon-cyan transition-colors"
-                    >
-                      <option value="">Select...</option>
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[10px] sm:text-xs font-mono uppercase text-cyan-400/80 mb-2 truncate transition-colors">
-                      Age
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="number"
-                        name="age"
-                        value={formData.age}
-                        onChange={handleInputChange}
-                        className="w-full bg-slate-900 border border-slate-600 rounded p-3 text-white focus:outline-none focus:border-neon-cyan font-mono transition-colors pr-14"
-                        min="0"
-                      />
-                      <span className="absolute right-3 top-3.5 text-[10px] sm:text-xs text-gray-500 font-mono">
-                        years
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
               {/* Medication Data */}
               <div className="p-5 bg-slate-950/60 border border-neon-cyan/20 rounded-xl relative overflow-hidden transition-all duration-300 hover:border-neon-cyan/40 hover:bg-slate-900/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.07)] group">
